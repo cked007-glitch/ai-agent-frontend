@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kedar's AI Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>👋 Welcome to Kedar’s AI Agent</h1>
+  <p id="output">Connecting to backend...</p>
+  <button id="refresh">Get Message</button>
+
+  <script>
+    async function getMessage() {
+      try {
+        const res = await fetch("http://localhost:5000/api/message");
+        const data = await res.json();
+        document.getElementById("output").textContent = data.message;
+      } catch (err) {
+        document.getElementById("output").textContent =
+          "⚠️ Unable to connect to backend!";
+      }
+    }
+
+    document.getElementById("refresh").addEventListener("click", getMessage);
+    getMessage();
+  </script>
+</body>
+</html>
